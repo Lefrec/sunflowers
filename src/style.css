@@ -1,0 +1,6 @@
+@import 'lenis/dist/lenis.css';
+@import "tailwindcss";
+
+@import "./styles/config.css";
+@import "./styles/base/_base.css";
+@import "./styles/components/_components.css";

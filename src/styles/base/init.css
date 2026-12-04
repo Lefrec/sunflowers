@@ -1,0 +1,14 @@
+@layer base {
+  body {
+    @apply font-body text-base;
+    font-kerning: none;
+    text-rendering: optimizeSpeed;
+    font-smoothing: antialiased;
+    -webkit-text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
+}

@@ -1,0 +1,13 @@
+@layer utilities {
+  .-container {
+    @apply w-full px-container mx-auto;
+  }
+
+  .-grid {
+    @apply grid grid-cols-8 s:grid-cols-12 gap-x-grid;
+  }
+
+  .section {
+    @apply py-[5rem] s:py-100;
+  }
+}

@@ -1,0 +1,44 @@
+:root {
+  --size: 375;
+  --font-size: clamp(1px, 10px, 10 * 100vw / var(--size));
+  --padding-container: 1rem;
+  --padding-grid: 1rem;
+
+  @media (min-width: 640px) {
+    --size: 1440;
+    --font-size: clamp(1px, 100px, 10 * 100vw / var(--size));
+    --padding-container: 2rem;
+    --padding-grid: 2rem;
+  }
+}
+
+/* font-face */
+
+html {
+  font-size: var(--font-size);
+  line-height: 1.4;
+}
+
+body:not(#tinymce) {
+  @apply text-base font-body;
+}
+
+@layer utilities {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply leading-[1.2] font-bold;
+  }
+  
+  h1,
+  .h1 {
+    @apply leading-[1.1] mb-10;
+  }
+
+  h3, .h3 {
+    @apply leading-[1.1] text-16 s:text-18 uppercase;
+  }
+}
