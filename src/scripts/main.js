@@ -1,11 +1,14 @@
-import Lenis from 'lenis'
-import Menu from './menu.js'
+import Lenis from "lenis";
+import Menu from "./menu.js";
+import { splitLines } from "./split.js";
 
 const lenis = new Lenis({
   autoRaf: true,
   duration: 1.2,
   wheelMultiplier: 1.4,
-})
+});
 
-
-new Menu()
+document.fonts.ready.then(() => {
+  new Menu();
+  splitLines();
+});
