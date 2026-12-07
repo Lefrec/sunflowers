@@ -1,6 +1,7 @@
 import Lenis from "lenis";
 import Menu from "./menu.js";
 import { splitLines } from "./split.js";
+import { setParallax } from "./parallax.js";
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -13,4 +14,6 @@ document.fonts.ready.then(() => {
   document.querySelectorAll(".--text").forEach((text) => {
     splitLines(text);
   });
+
+  setParallax();
 });
