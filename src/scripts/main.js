@@ -10,5 +10,7 @@ const lenis = new Lenis({
 
 document.fonts.ready.then(() => {
   new Menu();
-  splitLines();
+  document.querySelectorAll(".--text").forEach((text) => {
+    splitLines(text);
+  });
 });
