@@ -12,12 +12,29 @@
   </head>
   <body>
     <main>
-      <section class="py-[2rem] mb-[200vh]">
-        <div class="-container">
-          <h1 class="text-[6rem] font-title">Simple starter</h1>
-          <p class="text-14">Vite + Tailwind v4 + Lenis</p>  
+      <header class="header fixed top-0 left-0 w-full z-50 text-white mix-blend-difference">
+        <div class="-container py-10 s:py-16 flex justify-between items-center gap-x-[2rem]">
+          <button class="uppercase cursor-pointer">Sunflowers</button>
+          <button class="header__toggler uppercase cursor-pointer">Menu(<span class="cross opacity-0">X</span>)</button>
         </div>
-      </section>
+      </header>
+
+      <div class="menu fixed w-full h-screen z-40 bg-white py-100 flex flex-col justify-center">
+        <div class="-container">
+          <ul class="flex flex-col gap-y-[2rem] s:gap-y-[3rem] items-center text-[2.4rem] s:text-[4rem] uppercase">
+            <li class="menu__row overflow-hidden leading-[1]"><span class="block">Index</span></li>
+            <li class="menu__row overflow-hidden leading-[1]"><span class="block">Gallery</span></li>
+            <li class="menu__row overflow-hidden leading-[1]"><span class="block">Contact</span></li>
+          </ul>
+        </div>
+        <div class="menu__infos absolute bottom-container left-container leading-[1.25] text-10 s:text-base">
+          <p class="menu__row"><span class="block">Kevin Moulin</span></p>
+          <p class="menu__row indent-[2rem]"><span class="block">4 places Lucien Tharradin,</span></p>
+          <p class="menu__row indent-[2rem]"><span class="block">25200 Montbeliard</span></p>
+          <p class="menu__row indent-[4rem]"><span class="block">flower@gmail.com</span></p>
+          <p class="menu__row indent-[4rem]"><span class="block">06 12 33 20 22</span></p>
+        </div>
+      </div>
     </main>
 
     <script type="module" src="/src/scripts/main.js"></script>
