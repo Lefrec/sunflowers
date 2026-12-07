@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import Menu from './menu.js'
 
 const lenis = new Lenis({
   autoRaf: true,
