@@ -1,4 +1,5 @@
 import Lenis from 'lenis'
+import Menu from './scripts/menu.js'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -7,3 +8,6 @@ const lenis = new Lenis({
 })
 
 
+document.fonts.ready.then(() => {
+  new Menu()
+})
