@@ -1,6 +1,7 @@
 import Lenis from 'lenis'
 import Menu from './scripts/menu.js'
 import Texts from './scripts/texts.js'
+import Parallax from './scripts/parallax.js'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -11,6 +12,10 @@ const lenis = new Lenis({
 
 document.fonts.ready.then(() => {
   new Menu()
+  const parallax = document.querySelectorAll('.--parallax')
+  parallax.forEach(item => {
+    new Parallax(item)
+  })
   const texts = document.querySelectorAll('.--text')
   texts.forEach(item => {
     new Texts(item)
