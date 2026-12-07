@@ -1,5 +1,6 @@
 import Lenis from 'lenis'
 import Menu from './scripts/menu.js'
+import Texts from './scripts/texts.js'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -10,4 +11,8 @@ const lenis = new Lenis({
 
 document.fonts.ready.then(() => {
   new Menu()
+  const texts = document.querySelectorAll('.--text')
+  texts.forEach(item => {
+    new Texts(item)
+  })
 })
