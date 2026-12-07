@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+.menu {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(100%);
+
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+  transition-delay: 0ms;
+
+  .menu__row {
+    overflow: hidden;
+
+    span {
+      transform: translateY(100%);
+      transition: transform 300ms ease-out;
+      transition-delay: var(--delay);
+    }
+  }
+}
+
+.menu.--is-active {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+
+  transition:
+    opacity 300ms ease-in,
+    transform 300ms ease-in;
+  transition-delay: 0ms;
+
+  .menu__row span {
+    transform: translateY(0);
+    transition-delay: var(--delay);
+  }
+}
+
+header.--is-active {
+  .cross {
+    opacity: 1;
+  }
+}

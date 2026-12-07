@@ -8,3 +8,4 @@ const lenis = new Lenis({
 })
 
 
+new Menu()
