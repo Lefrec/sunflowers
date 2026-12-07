@@ -1,6 +1,6 @@
 @layer base {
   body {
-    @apply font-body text-base;
+    @apply font-body text-base bg-white;
     font-kerning: none;
     text-rendering: optimizeSpeed;
     font-smoothing: antialiased;
