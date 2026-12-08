@@ -3,6 +3,7 @@ import Menu from './scripts/menu.js'
 import Texts from './scripts/texts.js'
 import Parallax from './scripts/parallax.js'
 import Sketch from './scripts/sketch.js'
+import Gallery from './scripts/gallery.js'
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -22,4 +23,7 @@ document.fonts.ready.then(() => {
     new Texts(item)
   })
   new Sketch()
+
+  const gallery = new Gallery(document.querySelector('.gallery'))
+  gallery.start()
 })
