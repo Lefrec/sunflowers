@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default class Grow {
   constructor() {
     this.canvas = document.querySelector(".loader__canvas");
+    this.loader = document.querySelector(".loader");
 
     this.start();
   }
@@ -50,8 +51,8 @@ export default class Grow {
       0.1,
       100,
     );
-    this.camera.position.z = 1;
-    this.camera.zoom = 1.8525;
+    this.camera.position.z = 2;
+    this.camera.zoom = 1;
   }
 
   addLights() {
@@ -64,9 +65,6 @@ export default class Grow {
       this.model = gltf.scene;
       this.anims = gltf.animations;
       this.scene.add(this.model);
-      //   this.model.position.set(0.5, -0.07, 0);
-      //   this.model.scale.setScalar(3);
-      //   this.model.rotation.set(0, -1.15, -0.08);
 
       this.setupAnim();
     });
@@ -95,10 +93,27 @@ export default class Grow {
         this.onFinish();
       }
     });
+
+    const cameraTl = gsap.timeline({});
+
+    cameraTl.to(this.camera.position, {
+      z: 1,
+      y: 1.5,
+      duration: 2,
+      ease: "power1.inOut",
+    });
+
+    cameraTl.to(this.camera.rotation, {
+      x: -Math.PI / 4,
+      duration: 2,
+      ease: "power1.inOut",
+      delay: -2,
+    });
   }
 
   onFinish() {
     console.log("finished anim");
+    // this.loader.classList.add('invisible')
   }
 
   resize() {
