@@ -15,91 +15,19 @@
   </head>
   <body>
     <div class="loader fixed inset-0 z-100 bg-white">
-      <svg
-        class="loader__reveal invisible absolute inset-0 size-full pointer-events-none"
-        aria-hidden="true"
-      >
-        <defs>
-          <clipPath
-            id="loader-title-progress-clip"
-            clipPathUnits="userSpaceOnUse"
-          >
-            <rect
-              class="loader__title-progress"
-              x="0"
-              y="0"
-              width="0"
-              height="100%"
-            />
-          </clipPath>
-          <clipPath
-            id="loader-title-unfilled-clip"
-            clipPathUnits="userSpaceOnUse"
-          >
-            <rect
-              class="loader__title-unfilled-progress"
-              x="0"
-              y="0"
-              width="100%"
-              height="100%"
-            />
-          </clipPath>
-          <g id="loader-title-shape" class="loader__title-zoom">
-            <text
-              class="loader__title"
-              x="50%"
-              y="40%"
-              font-family="Instrument Sans, sans-serif"
-              font-size="12vw"
-              font-weight="700"
-              text-anchor="middle"
-              dominant-baseline="middle"
-            >
-              <tspan>Sunfl</tspan><tspan class="loader__title-o">o</tspan
-              ><tspan>wers</tspan>
-            </text>
-            <circle class="loader__title-o-fill" />
-          </g>
-          <mask
-            id="loader-title-mask"
-            maskUnits="userSpaceOnUse"
-            maskContentUnits="userSpaceOnUse"
-          >
-            <rect x="0" y="0" width="100%" height="100%" fill="white" />
-            <use
-              href="#loader-title-shape"
-              fill="black"
-              clip-path="url(#loader-title-progress-clip)"
-            />
-          </mask>
-          <mask
-            id="loader-flower-mask"
-            maskUnits="userSpaceOnUse"
-            maskContentUnits="userSpaceOnUse"
-          >
-            <rect x="0" y="0" width="100%" height="100%" fill="white" />
-            <use href="#loader-title-shape" fill="black" />
-          </mask>
-        </defs>
-        <rect
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          fill="white"
-          mask="url(#loader-title-mask)"
-        />
-        <use
-          href="#loader-title-shape"
-          fill="white"
-          clip-path="url(#loader-title-unfilled-clip)"
-          style="mix-blend-mode: difference"
-        />
-      </svg>
-      <canvas
-        class="loader__canvas invisible absolute size-full top-0 z-10"
-        style="mask: url(#loader-flower-mask); -webkit-mask: url(#loader-flower-mask)"
-      ></canvas>
+      <div class="loader__corner">
+        <div
+          class="loader__progress"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="loader__progress-fill"></span>
+        </div>
+        <canvas class="loader__canvas" aria-hidden="true"></canvas>
+      </div>
     </div>
     <header
       class="header fixed top-0 left-0 w-full z-50 text-white mix-blend-difference"
