@@ -85,7 +85,7 @@ export default class Sketch {
       end: "bottom top",
       ease: "sine.out",
       scrub: 1,
-      markers: true,
+      // markers: true,
       onUpdate: (self) =>
         this.mixer.setTime((self.progress * animDuration) / 2),
     });
@@ -111,7 +111,7 @@ export default class Sketch {
           start: "top bottom",
           end: "top top",
           scrub: 1,
-          markers: true,
+          // markers: true,
         },
       },
     );
@@ -124,7 +124,7 @@ export default class Sketch {
         start: "top top",
         end: "bottom center",
         scrub: 1,
-        markers: true,
+        // markers: true,
       },
     });
   }

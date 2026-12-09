@@ -16,7 +16,7 @@ export function splitLines(text) {
       trigger: split.lines,
       start: "top 80%",
       once: true,
-      markers: true,
+      // markers: true,
     },
   });
 }

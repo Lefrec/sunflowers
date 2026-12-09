@@ -54,6 +54,9 @@ export default class Grow {
     this.addModel();
 
     this.resize();
+    this.revealSvg.classList.remove("invisible");
+    this.loader.classList.remove("bg-white");
+    this.canvas.classList.remove("invisible");
     this.render();
 
     window.addEventListener("resize", () => this.resize());
@@ -155,7 +158,7 @@ export default class Grow {
       Math.max(
         window.innerWidth / oBounds.width,
         window.innerHeight / oBounds.height,
-      ) * 2.5;
+      ) * 5;
     const zoom = { scale: 1, progress: 0 };
 
     gsap

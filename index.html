@@ -14,10 +14,9 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div class="loader fixed inset-0 z-100">
+    <div class="loader fixed inset-0 z-100 bg-white">
       <svg
-        class="loader__reveal absolute inset-0 size-full pointer-events-none"
-        viewBox="0 0 100 100"
+        class="loader__reveal invisible absolute inset-0 size-full pointer-events-none"
         aria-hidden="true"
       >
         <defs>
@@ -30,7 +29,7 @@
               x="0"
               y="0"
               width="0"
-              height="100"
+              height="100%"
             />
           </clipPath>
           <clipPath
@@ -41,17 +40,17 @@
               class="loader__title-unfilled-progress"
               x="0"
               y="0"
-              width="100"
-              height="100"
+              width="100%"
+              height="100%"
             />
           </clipPath>
           <g id="loader-title-shape" class="loader__title-zoom">
             <text
               class="loader__title"
-              x="50"
-              y="40"
+              x="50%"
+              y="40%"
               font-family="Instrument Sans, sans-serif"
-              font-size="12"
+              font-size="12vw"
               font-weight="700"
               text-anchor="middle"
               dominant-baseline="middle"
@@ -98,7 +97,7 @@
         />
       </svg>
       <canvas
-        class="loader__canvas absolute size-full top-0 z-10"
+        class="loader__canvas invisible absolute size-full top-0 z-10"
         style="mask: url(#loader-flower-mask); -webkit-mask: url(#loader-flower-mask)"
       ></canvas>
     </div>
