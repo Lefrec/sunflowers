@@ -16,9 +16,17 @@ export default class Grow {
     this.revealGroup = this.loader.querySelector(".loader__title-zoom");
     this.revealO = this.loader.querySelector(".loader__title-o");
     this.revealOFill = this.loader.querySelector(".loader__title-o-fill");
+    this.revealProgress = this.loader.querySelector(".loader__title-progress");
+    this.revealUnfilledProgress = this.loader.querySelector(
+      ".loader__title-unfilled-progress",
+    );
+    this.actions = [];
     this.finishedActions = [];
     this.flowerAnimationFinished = false;
     this.cameraAnimationFinished = false;
+    this.cameraProgress = 0;
+    this.loadingProgress = 0;
+    this.revealStarted = false;
 
     this.start();
   }
@@ -40,9 +48,6 @@ export default class Grow {
       antialias: true,
       alpha: true,
     });
-    this.canvas.style.mask = "url(#loader-title-mask)";
-    this.canvas.style.webkitMask = "url(#loader-title-mask)";
-
     this.mixer;
 
     this.addLights();
@@ -75,6 +80,7 @@ export default class Grow {
       this.model = gltf.scene;
       this.anims = gltf.animations;
       this.scene.add(this.model);
+      this.model.scale.set(1.5, 1.5, 1.5)
 
       this.setupAnim();
     });
@@ -111,9 +117,13 @@ export default class Grow {
         this.finishIfReady();
       },
     });
+    cameraTl.eventCallback("onUpdate", () => {
+      this.cameraProgress = cameraTl.progress();
+      this.updateLoaderProgress();
+    });
 
     cameraTl.to(this.camera.position, {
-      z: 1,
+      z: 0.8,
       y: 1.5,
       duration: 2,
       ease: "power1.inOut",
@@ -128,10 +138,16 @@ export default class Grow {
   }
 
   finishIfReady() {
-    if (!this.flowerAnimationFinished || !this.cameraAnimationFinished) {
+    if (
+      this.revealStarted ||
+      !this.flowerAnimationFinished ||
+      !this.cameraAnimationFinished
+    ) {
       return;
     }
 
+    this.revealStarted = true;
+    this.updateLoaderProgress();
     const oBounds = this.revealO.getBBox();
     const oCenterX = oBounds.x + oBounds.width / 2;
     const oCenterY = oBounds.y + oBounds.height / 2;
@@ -156,8 +172,8 @@ export default class Grow {
       .to(zoom, {
         scale: zoomScale,
         progress: 1,
-        duration: 2.3,
-        ease: "power2.in",
+        duration: 1.5,
+        ease: "power3.inOut",
         onUpdate: () => {
           const centerX =
             oCenterX +
@@ -181,6 +197,47 @@ export default class Grow {
       });
   }
 
+  updateLoaderProgress() {
+    const flowerProgress = this.actions.length
+      ? this.actions.reduce((progress, action) => {
+          const duration = action.getClip().duration;
+          return Math.min(
+            progress,
+            duration > 0 ? action.time / duration : 1,
+          );
+        }, 1)
+      : 1;
+
+    this.loadingProgress = Math.max(
+      0,
+      Math.min(flowerProgress, this.cameraProgress, 1),
+    );
+
+    const w = this.canvas.clientWidth;
+    if (this.loadingProgress === 1) {
+      this.revealProgress.setAttribute("x", 0);
+      this.revealProgress.setAttribute("width", w);
+      this.revealUnfilledProgress.setAttribute("x", w);
+      this.revealUnfilledProgress.setAttribute("width", 0);
+      return;
+    }
+
+    const titleBounds = this.revealGroup.getBBox();
+    this.revealProgress.setAttribute("x", titleBounds.x);
+    this.revealUnfilledProgress.setAttribute(
+      "x",
+      titleBounds.x + titleBounds.width * this.loadingProgress,
+    );
+    this.revealUnfilledProgress.setAttribute(
+      "width",
+      w - titleBounds.x - titleBounds.width * this.loadingProgress,
+    );
+    this.revealProgress.setAttribute(
+      "width",
+      titleBounds.width * this.loadingProgress,
+    );
+  }
+
   resize() {
     const w = this.canvas.clientWidth;
     const h = this.canvas.clientHeight;
@@ -188,6 +245,8 @@ export default class Grow {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.revealSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    this.revealProgress.setAttribute("height", h);
+    this.revealUnfilledProgress.setAttribute("height", h);
     this.revealText.setAttribute("x", w / 2);
     this.revealText.setAttribute("y", h * 0.4);
     this.revealText.setAttribute(
@@ -202,6 +261,7 @@ export default class Grow {
       "r",
       Math.min(oBounds.width, oBounds.height) * 0.34,
     );
+    this.updateLoaderProgress();
   }
 
   render() {
@@ -213,6 +273,7 @@ export default class Grow {
   update() {
     if (this.mixer) {
       this.mixer.update(1 / 60);
+      this.updateLoaderProgress();
     }
   }
 }
