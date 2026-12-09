@@ -11,6 +11,14 @@ export default class Grow {
   constructor() {
     this.canvas = document.querySelector(".loader__canvas");
     this.loader = document.querySelector(".loader");
+    this.revealSvg = this.loader.querySelector(".loader__reveal");
+    this.revealText = this.loader.querySelector(".loader__title");
+    this.revealGroup = this.loader.querySelector(".loader__title-zoom");
+    this.revealO = this.loader.querySelector(".loader__title-o");
+    this.revealOFill = this.loader.querySelector(".loader__title-o-fill");
+    this.finishedActions = [];
+    this.flowerAnimationFinished = false;
+    this.cameraAnimationFinished = false;
 
     this.start();
   }
@@ -32,6 +40,8 @@ export default class Grow {
       antialias: true,
       alpha: true,
     });
+    this.canvas.style.mask = "url(#loader-title-mask)";
+    this.canvas.style.webkitMask = "url(#loader-title-mask)";
 
     this.mixer;
 
@@ -84,17 +94,23 @@ export default class Grow {
       return action;
     });
 
-    this.finishedActions = [];
+    this.flowerAnimationFinished = this.actions.length === 0;
 
     this.mixer.addEventListener("finished", (action) => {
       this.finishedActions.push(action);
 
       if (this.finishedActions.length === this.actions.length) {
-        this.onFinish();
+        this.flowerAnimationFinished = true;
+        this.finishIfReady();
       }
     });
 
-    const cameraTl = gsap.timeline({});
+    const cameraTl = gsap.timeline({
+      onComplete: () => {
+        this.cameraAnimationFinished = true;
+        this.finishIfReady();
+      },
+    });
 
     cameraTl.to(this.camera.position, {
       z: 1,
@@ -111,9 +127,58 @@ export default class Grow {
     });
   }
 
-  onFinish() {
-    console.log("finished anim");
-    // this.loader.classList.add('invisible')
+  finishIfReady() {
+    if (!this.flowerAnimationFinished || !this.cameraAnimationFinished) {
+      return;
+    }
+
+    const oBounds = this.revealO.getBBox();
+    const oCenterX = oBounds.x + oBounds.width / 2;
+    const oCenterY = oBounds.y + oBounds.height / 2;
+    const zoomScale =
+      Math.max(
+        window.innerWidth / oBounds.width,
+        window.innerHeight / oBounds.height,
+      ) * 2.5;
+    const zoom = { scale: 1, progress: 0 };
+
+    gsap
+      .timeline({
+        onComplete: () => {
+          this.loader.hidden = true;
+          cancelAnimationFrame(this.frameId);
+          window.scrollTo(0, 0);
+          document.documentElement.classList.remove("overflow-hidden");
+          window.lenis.resize();
+          window.lenis.start();
+        },
+      })
+      .to(zoom, {
+        scale: zoomScale,
+        progress: 1,
+        duration: 2.3,
+        ease: "power2.in",
+        onUpdate: () => {
+          const centerX =
+            oCenterX +
+            (window.innerWidth / 2 - oCenterX) * zoom.progress;
+          const centerY =
+            oCenterY +
+            (window.innerHeight / 2 - oCenterY) * zoom.progress;
+          const x = centerX - oCenterX * zoom.scale;
+          const y = centerY - oCenterY * zoom.scale;
+
+          this.revealGroup.setAttribute(
+            "transform",
+            `matrix(${zoom.scale} 0 0 ${zoom.scale} ${x} ${y})`,
+          );
+        },
+      })
+      .to(this.loader, {
+        autoAlpha: 0,
+        duration: 0.45,
+        ease: "power1.out",
+      });
   }
 
   resize() {
@@ -122,12 +187,27 @@ export default class Grow {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.revealSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    this.revealText.setAttribute("x", w / 2);
+    this.revealText.setAttribute("y", h * 0.4);
+    this.revealText.setAttribute(
+      "font-size",
+      Math.max(30, Math.min(w * 0.12, 120)),
+    );
+
+    const oBounds = this.revealO.getBBox();
+    this.revealOFill.setAttribute("cx", oBounds.x + oBounds.width / 2);
+    this.revealOFill.setAttribute("cy", oBounds.y + oBounds.height * 0.56);
+    this.revealOFill.setAttribute(
+      "r",
+      Math.min(oBounds.width, oBounds.height) * 0.34,
+    );
   }
 
   render() {
     this.update();
     this.renderer.render(this.scene, this.camera);
-    requestAnimationFrame(() => this.render());
+    this.frameId = requestAnimationFrame(() => this.render());
   }
 
   update() {

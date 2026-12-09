@@ -6,12 +6,16 @@ import Sketch from "./scripts/sketch.js";
 import Gallery from "./scripts/gallery.js";
 import Grow from "./scripts/grow.js";
 
+window.history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
 const lenis = new Lenis({
   autoRaf: true,
   duration: 1.2,
   wheelMultiplier: 1.4,
 });
 
+lenis.stop();
 window.lenis = lenis;
 
 document.fonts.ready.then(() => {
