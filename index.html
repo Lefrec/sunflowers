@@ -14,63 +14,132 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <header class="header fixed top-0 left-0 w-full z-50 text-white mix-blend-difference">
-      <div class="-container py-10 s:py-16 flex justify-between items-center gap-x-[2rem]">
+    <header
+      class="header fixed top-0 left-0 w-full z-50 text-white mix-blend-difference"
+    >
+      <div
+        class="-container py-10 s:py-16 flex justify-between items-center gap-x-[2rem]"
+      >
         <button class="uppercase cursor-pointer">Sunflowers</button>
-        <button class="header__toggler uppercase cursor-pointer">Menu(<span class="cross opacity-0">X</span>)</button>
+        <button class="header__toggler uppercase cursor-pointer">
+          Menu(<span class="cross opacity-0">X</span>)
+        </button>
       </div>
     </header>
 
-    <div class="menu fixed w-full h-screen z-40 bg-white py-100 flex flex-col justify-center">
+    <div
+      class="menu fixed w-full h-screen z-40 bg-white py-100 flex flex-col justify-center"
+    >
       <div class="-container">
-        <ul class="flex flex-col gap-y-[2rem] s:gap-y-[3rem] items-center text-[2.4rem] s:text-[4rem] uppercase">
-          <li class="menu__row overflow-hidden leading-[1]"><span class="block">Index</span></li>
-          <li class="menu__row overflow-hidden leading-[1]"><span class="block">Gallery</span></li>
-          <li class="menu__row overflow-hidden leading-[1]"><span class="block">Contact</span></li>
+        <ul
+          class="flex flex-col gap-y-[2rem] s:gap-y-[3rem] items-center text-[2.4rem] s:text-[4rem] uppercase"
+        >
+          <li class="menu__row overflow-hidden leading-[1]">
+            <span class="block">Index</span>
+          </li>
+          <li class="menu__row overflow-hidden leading-[1]">
+            <span class="block">Gallery</span>
+          </li>
+          <li class="menu__row overflow-hidden leading-[1]">
+            <span class="block">Contact</span>
+          </li>
         </ul>
       </div>
-      <div class="menu__infos absolute bottom-container left-container leading-[1.25] text-10 s:text-base">
+      <div
+        class="menu__infos absolute bottom-container left-container leading-[1.25] text-10 s:text-base"
+      >
         <p class="menu__row"><span class="block">Kevin Moulin</span></p>
-        <p class="menu__row indent-[2rem]"><span class="block">4 places Lucien Tharradin,</span></p>
-        <p class="menu__row indent-[2rem]"><span class="block">25200 Montbeliard</span></p>
-        <p class="menu__row indent-[4rem]"><span class="block">flower@gmail.com</span></p>
-        <p class="menu__row indent-[4rem]"><span class="block">06 12 33 20 22</span></p>
+        <p class="menu__row indent-[2rem]">
+          <span class="block">4 places Lucien Tharradin,</span>
+        </p>
+        <p class="menu__row indent-[2rem]">
+          <span class="block">25200 Montbeliard</span>
+        </p>
+        <p class="menu__row indent-[4rem]">
+          <span class="block">flower@gmail.com</span>
+        </p>
+        <p class="menu__row indent-[4rem]">
+          <span class="block">06 12 33 20 22</span>
+        </p>
       </div>
     </div>
-    
+
     <main>
-      <section class="hero min-h-screen relative pt-100 pb-[2rem] flex flex-col justify-end s:mb-100">
+      <section
+        class="hero min-h-screen relative pt-100 pb-[2rem] flex flex-col justify-end s:mb-100"
+      >
         <div class="absolute size-full top-0 -z-10 overflow-hidden">
-          <img src="/src/assets/img1.png" class="--parallax size-full object-cover" alt="background" />
-          <div class="absolute inset-0 bg-linear-to-b from-transparent to-black opacity-30"></div>
+          <img
+            src="/src/assets/img1.png"
+            class="--parallax size-full object-cover"
+            alt="background"
+          />
+          <div
+            class="absolute inset-0 bg-linear-to-b from-transparent to-black opacity-30"
+          ></div>
         </div>
         <div class="-container -grid gap-y-[2rem] text-white">
-          <div class="col-span-full s:col-span-2 flex flex-col justify-between gap-y-10 s:gap-y-100">
+          <div
+            class="col-span-full s:col-span-2 flex flex-col justify-between gap-y-10 s:gap-y-100"
+          >
             <h1 class="h3 --text">Sunflowers</h1>
             <p class="--text" delay="0.5">2026</p>
           </div>
           <div class="col-span-full s:col-span-4">
-            <p class="--text" delay="0.2">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p class="--text" delay="0.2">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat.
+            </p>
           </div>
         </div>
       </section>
 
       <section class="gallery section">
-        <div class="gallery__empty--big fixed w-screen h-screen inset-0 z-10 pointer-events-none *:absolute *:inset-0 *:pointer-events-auto"></div>
-        <div class="fixed w-screen h-screen inset-0 flex flex items-end gap-10 p-container z-10 pointer-events-none">
-          <div class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer bg-black/20"></div>
-          <div class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer bg-black/20"></div>
-          <div class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer bg-black/20"></div>
+        <div
+          class="gallery__empty--big fixed w-screen h-screen inset-0 z-10 pointer-events-none *:absolute *:inset-0 *:pointer-events-auto"
+        ></div>
+        <div
+          class="fixed w-screen h-screen inset-0 flex flex items-end gap-10 p-container z-10 pointer-events-none"
+        >
+          <div
+            class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer"
+          ></div>
+          <div
+            class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer"
+          ></div>
+          <div
+            class="gallery__empty--small aspect-[450/300] w-[7%] pointer-events-none *:pointer-events-auto cursor-pointer"
+          ></div>
         </div>
         <div class="-container -grid gap-y-grid">
-          <div class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer">
-            <img src="/src/assets/img1.png" class="size-full object-cover" alt="background" />
+          <div
+            class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer"
+          >
+            <img
+              src="/src/assets/img1.png"
+              class="size-full object-cover"
+              alt="background"
+            />
           </div>
-          <div class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer">
-            <img src="/src/assets/img2.png" class="size-full object-cover" alt="background" />
+          <div
+            class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer"
+          >
+            <img
+              src="/src/assets/img2.png"
+              class="size-full object-cover"
+              alt="background"
+            />
           </div>
-          <div class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer">
-            <img src="/src/assets/img3.png" class="size-full object-cover" alt="background" />
+          <div
+            class="gallery__item col-span-full s:col-span-4 relative aspect-[450/300] cursor-pointer"
+          >
+            <img
+              src="/src/assets/img3.png"
+              class="size-full object-cover"
+              alt="background"
+            />
           </div>
         </div>
       </section>
@@ -81,17 +150,35 @@
             <h2 class="--text h3">Description</h2>
           </div>
           <div class="col-span-5 s:col-span-4">
-            <p class="--text" delay="0.2">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p class="--text" delay="0.2">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat.
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="model relative min-h-[70vh] s:min-h-screen bg-light/10 mb-100">
-        <canvas class="absolute size-full top-0 mix-blend-difference s:mt-0 -mt-100"></canvas>
-        <div class="-container -grid h-[70vh] s:h-screen pt-[5rem] s:pt-100 pb-container">
-          <div class="col-span-6 s:col-span-4 s:h-full flex flex-col justify-end s:justify-between">
+      <section
+        class="model relative min-h-[70vh] s:min-h-screen bg-light-2 mb-100"
+      >
+        <canvas
+          class="absolute size-full top-0 mix-blend-difference s:mt-0 -mt-100"
+        ></canvas>
+        <div
+          class="-container -grid h-[70vh] s:h-screen pt-[5rem] s:pt-100 pb-container"
+        >
+          <div
+            class="col-span-6 s:col-span-4 s:h-full flex flex-col justify-end s:justify-between"
+          >
             <h2 class="h3 --text mb-16">Flowers</h2>
-            <p class="--text" delay="0.2">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>  
+            <p class="--text" delay="0.2">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat.
+            </p>
           </div>
         </div>
       </section>
@@ -103,15 +190,23 @@
           </div>
           <div class="col-span-4">
             <p class=""><span class="block">Kevin Moulin</span></p>
-            <p class="indent-[2rem]"><span class="block">4 places Lucien Tharradin,</span></p>
-            <p class="indent-[2rem]"><span class="block">25200 Montbeliard</span></p>
-            <p class="indent-[4rem]"><span class="block">flower@gmail.com</span></p>
-            <p class="indent-[4rem]"><span class="block">06 12 33 20 22</span></p>  
+            <p class="indent-[2rem]">
+              <span class="block">4 places Lucien Tharradin,</span>
+            </p>
+            <p class="indent-[2rem]">
+              <span class="block">25200 Montbeliard</span>
+            </p>
+            <p class="indent-[4rem]">
+              <span class="block">flower@gmail.com</span>
+            </p>
+            <p class="indent-[4rem]">
+              <span class="block">06 12 33 20 22</span>
+            </p>
           </div>
         </div>
       </footer>
     </main>
 
-    <script type="module" src="/src/scripts/main.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
