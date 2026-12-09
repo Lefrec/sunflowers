@@ -4,7 +4,7 @@ import Texts from "./scripts/texts.js";
 import Parallax from "./scripts/parallax.js";
 import Sketch from "./scripts/sketch.js";
 import Gallery from "./scripts/gallery.js";
-import Car from "./scripts/car.js";
+import Grow from "./scripts/grow.js";
 
 const lenis = new Lenis({
   autoRaf: true,
@@ -29,5 +29,5 @@ document.fonts.ready.then(() => {
   gallery.start();
 
   new Sketch();
-  new Car();
+  new Grow();
 });
